@@ -1,0 +1,75 @@
+@import '@fontsource/space-grotesk/400.css';
+@import '@fontsource/space-grotesk/500.css';
+@import '@fontsource/space-grotesk/600.css';
+@import '@fontsource/space-grotesk/700.css';
+@import '@fontsource/dm-sans/400.css';
+@import '@fontsource/dm-sans/500.css';
+@import '@fontsource/dm-sans/600.css';
+@import '@fontsource/dm-sans/700.css';
+@import '@fontsource/dm-sans/800.css';
+@import 'tailwindcss';
+
+:root {
+  --bg-paper: #fafaf7;
+  --bg-card: #ffffff;
+  --bg-ink: #141414;
+  --bg-subtle: #f2f2ec;
+  --bg-pill: #f3f3ef;
+  --bg-stat: #f5f5f0;
+  --border-hairline: #e6e6df;
+  --signal-yellow: #ffd52b;
+  --signal-yellow-hover: #f0c419;
+  --yellow-soft: #fff8d1;
+  --yellow-bubble: #fff0a1;
+  --yellow-banner: #fff5bf;
+  --yellow-badge: #fff4bd;
+  --yellow-ink: #715900;
+  --ink-primary: #141414;
+  --ink-secondary: #5a5a53;
+  --ink-muted: #72726a;
+  --status-open: #52764e;
+  --status-accepted-bg: #edf3eb;
+  --status-accepted-text: #54744e;
+  --status-declined-bg: #f6ece9;
+  --status-declined-text: #9b675c;
+}
+
+@layer base {
+  html {
+    font-family: 'DM Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+    background-color: var(--bg-paper);
+    color: var(--ink-primary);
+    scroll-behavior: smooth;
+  }
+
+  h1,
+  h2,
+  h3,
+  .font-display {
+    font-family: 'Space Grotesk', -apple-system, BlinkMacSystemFont, sans-serif;
+  }
+}
+
+.hero-dots {
+  background-color: #141414;
+  background-image: radial-gradient(rgba(255, 255, 255, 0.14) 1px, transparent 1px);
+  background-size: 12px 12px;
+}
+
+.yellow-underline {
+  position: relative;
+  display: inline-block;
+  z-index: 1;
+}
+
+.yellow-underline::after {
+  content: '';
+  position: absolute;
+  left: -2px;
+  right: -2px;
+  bottom: 0.04em;
+  height: 0.22em;
+  background-color: #ffd52b;
+  border-radius: 1px;
+  z-index: -1;
+}

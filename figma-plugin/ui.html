@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <style>
+      * { box-sizing: border-box; }
+      body {
+        margin: 0;
+        padding: 16px;
+        font-family: Inter, -apple-system, BlinkMacSystemFont, sans-serif;
+        background: #0b0c0e;
+        color: #ffffff;
+      }
+      .header {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        padding-bottom: 14px;
+        border-bottom: 1px solid #252830;
+      }
+      .logo {
+        width: 34px;
+        height: 34px;
+        border-radius: 10px;
+        background: #ffd100;
+        color: #0b0c0e;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-weight: 800;
+        font-size: 16px;
+      }
+      h1 {
+        margin: 0;
+        font-size: 15px;
+        font-weight: 700;
+      }
+      .sub {
+        margin: 2px 0 0;
+        font-size: 11px;
+        color: #a1a1aa;
+      }
+      .options {
+        margin-top: 14px;
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+      }
+      label.opt {
+        display: flex;
+        align-items: flex-start;
+        gap: 10px;
+        padding: 10px 12px;
+        border-radius: 10px;
+        background: #15171c;
+        border: 1px solid #252830;
+        cursor: pointer;
+        font-size: 12px;
+      }
+      label.opt:hover {
+        border-color: #ffd100;
+      }
+      label.opt input {
+        margin-top: 2px;
+        accent-color: #ffd100;
+      }
+      .opt-title {
+        font-weight: 600;
+        color: #ffffff;
+      }
+      .opt-desc {
+        margin-top: 2px;
+        font-size: 11px;
+        color: #9ca3af;
+      }
+      .btn {
+        margin-top: 16px;
+        width: 100%;
+        padding: 12px 16px;
+        border: none;
+        border-radius: 12px;
+        background: #ffd100;
+        color: #0b0c0e;
+        font-size: 13px;
+        font-weight: 800;
+        cursor: pointer;
+      }
+      .btn:hover {
+        background: #eab800;
+      }
+      .btn:disabled {
+        opacity: 0.5;
+        cursor: not-allowed;
+      }
+      .status {
+        margin-top: 12px;
+        padding: 10px 12px;
+        border-radius: 10px;
+        background: #15171c;
+        border: 1px solid #252830;
+        font-size: 11px;
+        line-height: 1.5;
+        color: #ffd100;
+        display: none;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="header">
+      <div class="logo">⚡</div>
+      <div>
+        <h1>The Circuit — Figma Generator</h1>
+        <p class="sub">ADPList-grade MEP Mentorship · Black & Yellow System</p>
+      </div>
+    </div>
+
+    <div class="options">
+      <label class="opt">
+        <input type="checkbox" id="opt-styles" checked />
+        <div>
+          <div class="opt-title">01 · Design Tokens & Paint/Text Styles</div>
+          <div class="opt-desc">Obsidian Black, Signal Yellow, Discipline & Semantic Styles + Cover</div>
+        </div>
+      </label>
+      <label class="opt">
+        <input type="checkbox" id="opt-components" checked />
+        <div>
+          <div class="opt-title">02 · Component Library (Variant Sets)</div>
+          <div class="opt-desc">Buttons, Badges, Status Pills, Mentor Cards, Navbar & 18+ Gate</div>
+        </div>
+      </label>
+      <label class="opt">
+        <input type="checkbox" id="opt-desktop" checked />
+        <div>
+          <div class="opt-title">03 · Desktop Flows (8 Screens · 1440px)</div>
+          <div class="opt-desc">Landing, 18+ Auth, Directory, Request Modal, Dashboard, Chat, Mentor & Admin</div>
+        </div>
+      </label>
+      <label class="opt">
+        <input type="checkbox" id="opt-mobile" checked />
+        <div>
+          <div class="opt-title">04 · Mobile Flows (6 Screens · 390px)</div>
+          <div class="opt-desc">Responsive mobile screens for Discovery, Onboarding, Chat & Requests</div>
+        </div>
+      </label>
+    </div>
+
+    <button id="generate" class="btn">Generate The Circuit in Figma</button>
+    <div id="status" class="status"></div>
+
+    <script>
+      const btn = document.getElementById('generate');
+      const statusEl = document.getElementById('status');
+
+      btn.onclick = () => {
+        btn.disabled = true;
+        statusEl.style.display = 'block';
+        statusEl.textContent = 'Building Figma styles, components & screens...';
+        parent.postMessage(
+          {
+            pluginMessage: {
+              type: 'generate-circuit',
+              options: {
+                styles: document.getElementById('opt-styles').checked,
+                components: document.getElementById('opt-components').checked,
+                desktop: document.getElementById('opt-desktop').checked,
+                mobile: document.getElementById('opt-mobile').checked,
+              },
+            },
+          },
+          '*'
+        );
+      };
+
+      window.onmessage = (event) => {
+        const msg = event.data.pluginMessage;
+        if (!msg) return;
+        statusEl.style.display = 'block';
+        if (msg.type === 'progress') {
+          statusEl.textContent = msg.text;
+        } else if (msg.type === 'done') {
+          statusEl.textContent = msg.text;
+          btn.disabled = false;
+        } else if (msg.type === 'error') {
+          statusEl.textContent = 'Error: ' + msg.text;
+          btn.disabled = false;
+        }
+      };
+    </script>
+  </body>
+</html>
