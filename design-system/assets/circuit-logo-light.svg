@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="240" height="48" viewBox="0 0 240 48" fill="none">
+  <rect width="48" height="48" rx="12" fill="#0B0C0E"/>
+  <path d="M10 24H17.5L21.5 14L26.5 34L30.5 24H38" stroke="#FFD100" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="10" cy="24" r="2.75" fill="#FFD100"/>
+  <circle cx="38" cy="24" r="2.75" fill="#FFD100"/>
+  <text x="60" y="30" fill="#0B0C0E" font-family="Space Grotesk, Inter, sans-serif" font-size="22" font-weight="700" letter-spacing="-0.6">THE CIRCUIT</text>
+</svg>

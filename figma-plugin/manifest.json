@@ -1,0 +1,11 @@
+{
+  "name": "The Circuit — MVP Design System & Screens",
+  "id": "the-circuit-mep-mvp-generator",
+  "api": "1.0.0",
+  "main": "code.js",
+  "ui": "ui.html",
+  "editorType": ["figma"],
+  "networkAccess": {
+    "allowedDomains": ["none"]
+  }
+}
